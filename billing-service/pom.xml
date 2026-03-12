@@ -14,7 +14,7 @@
     <groupId>com.lab</groupId>
     <artifactId>billing-service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <n>billing-service</n>
+    <name>billing-service</name>
 
     <properties>
         <java.version>17</java.version>

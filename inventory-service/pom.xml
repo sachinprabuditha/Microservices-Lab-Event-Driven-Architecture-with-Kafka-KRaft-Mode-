@@ -14,7 +14,7 @@
     <groupId>com.lab</groupId>
     <artifactId>inventory-service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <n>inventory-service</n>
+    <name>inventory-service</name>
 
     <properties>
         <java.version>17</java.version>
