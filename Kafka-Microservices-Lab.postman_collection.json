@@ -1,0 +1,150 @@
+{
+  "info": {
+    "_postman_id": "kafka-microservices-lab",
+    "name": "Kafka Microservices Lab",
+    "description": "Test collection for Event-Driven Architecture with Kafka (KRaft Mode)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Health Checks",
+      "item": [
+        {
+          "name": "API Gateway Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/actuator/health",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["actuator", "health"]
+            }
+          }
+        },
+        {
+          "name": "Order Service Health (via Gateway)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8080/orders/health",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["orders", "health"]
+            }
+          }
+        },
+        {
+          "name": "Order Service Health (Direct)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8081/orders/health",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["orders", "health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Order Requests (via API Gateway)",
+      "item": [
+        {
+          "name": "Create Order - Laptop",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"ORD-1001\",\n  \"item\": \"Laptop\",\n  \"quantity\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/orders",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["orders"]
+            },
+            "description": "Creates an order via API Gateway → Order Service → Kafka → Inventory + Billing"
+          }
+        },
+        {
+          "name": "Create Order - Phone",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"ORD-1002\",\n  \"item\": \"Phone\",\n  \"quantity\": 3\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/orders",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["orders"]
+            }
+          }
+        },
+        {
+          "name": "Create Order - Tablet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"ORD-1003\",\n  \"item\": \"Tablet\",\n  \"quantity\": 2\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/orders",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["orders"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Direct Service Calls",
+      "item": [
+        {
+          "name": "Create Order - Direct to Order Service",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"ORD-DIRECT-001\",\n  \"item\": \"Laptop\",\n  \"quantity\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8081/orders",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["orders"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
